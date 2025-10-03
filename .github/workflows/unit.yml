@@ -1,9 +1,5 @@
 name: Unit Tests
-on:
-  pull_request:
-  push:
-    branches:
-      - main
+on: push
 concurrency:
   group: 'ci-${{ github.workflow }}-${{ github.ref }}'
   cancel-in-progress: true
@@ -28,7 +24,7 @@ jobs:
             check-latest: false
             experimental: false
     name: Python ${{matrix.python-version}} ${{ matrix.slug }}
-    runs-on: ubuntu-24.04
+    runs-on: puzl-ubuntu-24.04
     continue-on-error: ${{ matrix.experimental }}
     steps:
       - name: "Checkout"

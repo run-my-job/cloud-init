@@ -9,7 +9,7 @@ concurrency:
 jobs:
   hypothesis:
     name: unittest / hypothesis-slow
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -26,7 +26,7 @@ jobs:
         run: tox -e hypothesis-slow
   devel_tests:
     name: unittest / 3.14-dev
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -47,7 +47,7 @@ jobs:
       matrix:
         env: [tip-ruff, tip-mypy, tip-pylint, tip-black, tip-isort]
     name: format-tip
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4

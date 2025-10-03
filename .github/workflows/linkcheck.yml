@@ -8,8 +8,9 @@ concurrency:
 
 jobs:
   linkcheck:
-    runs-on: ubuntu-24.04
-    continue-on-error: ${{ !(github.event_name == 'workflow_dispatch' && github.event.inputs.failOnError == 'true') }}
+    runs-on: puzl-ubuntu-24.04
+    continue-on-error: ${{ !(github.event_name == 'workflow_dispatch' && 
+      github.event.inputs.failOnError == 'true') }}
 
     steps:
       - name: Checkout Repository

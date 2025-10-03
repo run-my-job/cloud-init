@@ -1,12 +1,9 @@
 # This test runs after merging PRs into upstream to notify maintainers when
 # a new PR has caused a patch to not apply against the merged branch.
-name: "Packaging (main branch) - patches apply cleanly and unit tests pass (after merging)"
+name: "Packaging (main branch) - patches apply cleanly and unit tests pass (after
+  merging)"
 
-on:
-  push:
-    branches:
-      - main
-
+on: push
 concurrency:
   group: 'ci-${{ github.workflow }}-${{ github.ref }}'
   cancel-in-progress: true
@@ -17,7 +14,7 @@ defaults:
 
 jobs:
   patch-conflicts-ubuntu:
-    runs-on: ubuntu-24.04
+    runs-on: puzl-ubuntu-24.04
     name: Check patches
     steps:
 

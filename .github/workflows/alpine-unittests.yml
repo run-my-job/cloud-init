@@ -1,14 +1,6 @@
-
 name: Alpine Unittests
 
-on:
-  pull_request:
-    branches-ignore:
-      - 'ubuntu/**'
-  push:
-    branches:
-      - main
-
+on: push
 concurrency:
   group: 'ci-${{ github.workflow }}-${{ github.ref }}'
   cancel-in-progress: true
@@ -19,7 +11,7 @@ defaults:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
 
       - name: "Checkout"
@@ -47,7 +39,8 @@ jobs:
         run: lxc exec alpine -- apk add py3-tox git tzdata
 
       - name: Mount source into container directory
-        run: lxc config device add alpine gitdir disk source=$(pwd) path=/root/cloud-init-ro
+        run: lxc config device add alpine gitdir disk source=$(pwd) 
+          path=/root/cloud-init-ro
 
       - name: Create a r/w directory to run tests in
         # without this, tox fails during package install
@@ -58,15 +51,18 @@ jobs:
       - name: Set a timezone
         # test for regression of GH-5158
         # https://github.com/canonical/cloud-init/issues/5158
-        run: lxc exec alpine -- ln -s /usr/share/zoneinfo/Europe/Brussels /etc/localtime
+        run: lxc exec alpine -- ln -s /usr/share/zoneinfo/Europe/Brussels 
+          /etc/localtime
 
       - name: Set up tox environment
         # Setup the environment and then tell pytest to do essentially nothing
-        run: lxc exec alpine --cwd /root/cloud-init-rw -- tox -e py3 -- --cache-show=
+        run: lxc exec alpine --cwd /root/cloud-init-rw -- tox -e py3 -- 
+          --cache-show=
 
       - name: Stop network
         # Take down network interfaces to ensure tests don't use network
         run: lxc exec alpine -- ifdown -a
 
       - name: Run unittests
-        run: lxc exec alpine --cwd /root/cloud-init-rw -- sh -c 'tox -e py3 -- --color=yes'
+        run: lxc exec alpine --cwd /root/cloud-init-rw -- sh -c 'tox -e py3 -- 
+          --color=yes'
